@@ -7,7 +7,7 @@ import Mainscreen4 from "./Mainscreen4";
 import Mainscreen5 from "./Mainscreen5";
 import Mainscreen6 from "./Mainscreen6";
 
-const HeroSection = () => {
+const MiddleSection = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -102,7 +102,7 @@ const HeroSection = () => {
   );
 };
 
-export default HeroSection;
+export default MiddleSection;
 
 
 
