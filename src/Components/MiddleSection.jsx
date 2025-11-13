@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import MainScreen from "./MainScreen";
 import Mainscreen2 from "./Mainscreen2";
 import Mainscreen3 from "./Mainscreen3";
 import Mainscreen4 from "./Mainscreen4";
 import Mainscreen5 from "./Mainscreen5";
 import Mainscreen6 from "./Mainscreen6";
+import LandingPage from "./LandingPage";
 
 const MiddleSection = () => {
   const containerRef = useRef(null);
@@ -75,7 +75,7 @@ const MiddleSection = () => {
     >
       {/* 🎥 First Hero Section */}
       <div className="hero-part">
-        <MainScreen />
+        <LandingPage />
       </div>
 
       {/* 🪄 Second Hero Section */}
