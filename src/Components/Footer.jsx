@@ -25,11 +25,10 @@ const Footer = () => {
 
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
-    // ✨ Minimal scroll-trigger animation
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: footer,
-        start: isMobile ? "top 95%" : "top 85%", // earlier trigger on mobile
+        start: isMobile ? "top 95%" : "top 85%",
         end: isMobile ? "bottom 70%" : "bottom 60%",
         toggleActions: "play none none reverse",
         once: true,
@@ -57,7 +56,6 @@ const Footer = () => {
     >
       <hr className="border-gray-700" />
 
-      {/* TOP LINKS */}
       <div
         className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 
                    grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 
@@ -89,7 +87,9 @@ const Footer = () => {
         </div>
 
         <div>
-          <h3 className="font-semibold mb-3 text-lg text-white">Social Impact</h3>
+          <h3 className="font-semibold mb-3 text-lg text-white">
+            Social Impact
+          </h3>
           <ul className="space-y-1 text-sm">
             <li>Communities</li>
             <li>Starbucks Foundation</li>
@@ -126,20 +126,23 @@ const Footer = () => {
 
       <hr className="border-gray-700 my-3 sm:my-4" />
 
-      {/* SOCIAL ICONS */}
       <div className="flex justify-center flex-wrap gap-5 sm:space-x-6 py-4 social-icons">
-        {[FaSpotify, FaFacebookF, FaPinterestP, FaInstagram, FaYoutube, FaXTwitter].map(
-          (Icon, i) => (
-            <Icon
-              key={i}
-              size={22}
-              className="text-gray-300 hover:text-green-400 transition-all duration-300 hover:scale-110"
-            />
-          )
-        )}
+        {[
+          FaSpotify,
+          FaFacebookF,
+          FaPinterestP,
+          FaInstagram,
+          FaYoutube,
+          FaXTwitter,
+        ].map((Icon, i) => (
+          <Icon
+            key={i}
+            size={22}
+            className="text-gray-300 hover:text-green-400 transition-all duration-300 hover:scale-110"
+          />
+        ))}
       </div>
 
-      {/* POLICY LINKS */}
       <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white py-3 px-4 sm:px-6 policy-links">
         <span>Privacy Notice</span>
         <span>Consumer Health Privacy Notice</span>
@@ -150,7 +153,6 @@ const Footer = () => {
         <span>Cookie Preferences</span>
       </div>
 
-      {/* COPYRIGHT */}
       <div className="text-center text-[11px] sm:text-xs text-gray-500 pb-6 copyright">
         © 2025 Starbucks Coffee Company. All rights reserved.
       </div>

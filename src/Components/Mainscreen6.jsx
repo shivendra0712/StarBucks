@@ -10,7 +10,7 @@ const Mainscreen6 = () => {
   const videoRef = useRef(null);
   const textRef = useRef(null);
   const footnoteRef = useRef(null);
-  const tlRef = useRef(null); // 🧠 local timeline ref
+  const tlRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -18,7 +18,6 @@ const Mainscreen6 = () => {
     const text = textRef.current;
     const footnote = footnoteRef.current;
 
-    // 🧠 Local timeline — not affecting other triggers
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
@@ -30,7 +29,6 @@ const Mainscreen6 = () => {
       },
     });
 
-    // 🎥 Video fade + zoom reveal
     tl.fromTo(
       video,
       { opacity: 0.2, scale: 1.1 },
@@ -42,7 +40,6 @@ const Mainscreen6 = () => {
       }
     )
 
-      // ✨ Text content slide-in + fade
       .fromTo(
         text.querySelectorAll("h2, p"),
         { y: 80, opacity: 0 },
@@ -56,7 +53,6 @@ const Mainscreen6 = () => {
         "-=1.4"
       )
 
-      // 🟢 Button bounce in
       .fromTo(
         text.querySelector("button"),
         { scale: 0.85, opacity: 0 },
@@ -69,7 +65,6 @@ const Mainscreen6 = () => {
         "-=0.8"
       )
 
-      // 📜 Footnotes soft fade-up
       .fromTo(
         footnote.querySelectorAll("p"),
         { opacity: 0, y: 40 },
@@ -83,10 +78,8 @@ const Mainscreen6 = () => {
         ">-0.5"
       );
 
-    // Save timeline ref
     tlRef.current = tl;
 
-    // ✅ Cleanup only its own ScrollTrigger
     return () => {
       tlRef.current?.scrollTrigger?.kill();
       tlRef.current?.kill();
@@ -98,9 +91,7 @@ const Mainscreen6 = () => {
       ref={sectionRef}
       className="relative w-full min-h-screen flex flex-col bg-black overflow-hidden"
     >
-      {/* MAIN CONTENT */}
       <div className="flex flex-col md:flex-row items-center justify-center flex-grow">
-        {/* LEFT VIDEO SECTION */}
         <div
           ref={videoRef}
           className="w-full md:w-1/2 bg-black flex justify-center items-center"
@@ -115,7 +106,6 @@ const Mainscreen6 = () => {
           />
         </div>
 
-        {/* RIGHT CONTENT SECTION */}
         <div
           ref={textRef}
           className="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start px-8 py-14 md:py-0 text-center md:text-left"
@@ -135,7 +125,6 @@ const Mainscreen6 = () => {
         </div>
       </div>
 
-      {/* FOOTNOTES FIXED AT BOTTOM */}
       <div
         ref={footnoteRef}
         className="bottom-0 left-0 w-full bg-black text-gray-200 text-center px-6 text-sm shadow-md space-y-3 mb-10"

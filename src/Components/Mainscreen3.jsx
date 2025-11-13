@@ -42,15 +42,15 @@
 //   return (
 //     <section
 //       className="
-//       w-full bg-black text-white 
-//       flex flex-col-reverse md:flex-row 
-//       items-center justify-between 
+//       w-full bg-black text-white
+//       flex flex-col-reverse md:flex-row
+//       items-center justify-between
 //       h-screen overflow-hidden"
 //     >
 //       {/* LEFT CONTENT (on desktop) / BOTTOM (on mobile) */}
 //       <div
 //         ref={textRef}
-//         className="flex flex-col items-center md:items-start justify-center 
+//         className="flex flex-col items-center md:items-start justify-center
 //         w-full md:w-1/2 p-10 md:p-16 text-center md:text-left pt-[60px] md:pt-0"
 //       >
 //         <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
@@ -87,9 +87,6 @@
 
 // export default Mainscreen3;
 
-
-
-
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -107,17 +104,15 @@ const Mainscreen3 = () => {
     const text = textRef.current;
     const video = videoRef.current;
 
-    // 🎬 Smooth Scroll Animation
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
-        start: "top 85%",  // triggers before it fully enters
-        end: "bottom 40%", // exits earlier for smoother flow
-        scrub: 1.2,        // ties scroll progress to animation
+        start: "top 85%",
+        end: "bottom 40%",
+        scrub: 1.2,
       },
     });
 
-    // 🎥 Video Entry — subtle zoom-out + fade-in + brightening
     tl.fromTo(
       video,
       { opacity: 0.2, scale: 1.15, filter: "brightness(0.7)" },
@@ -130,7 +125,6 @@ const Mainscreen3 = () => {
       }
     )
 
-      // 📝 Text Reveal — smooth lift-up + fade-in (with stagger)
       .fromTo(
         text.querySelectorAll("h2, p"),
         { y: 80, opacity: 0 },
@@ -144,7 +138,6 @@ const Mainscreen3 = () => {
         "-=1.5"
       )
 
-      // 🔘 Button pop-in with bounce
       .fromTo(
         text.querySelector("button"),
         { scale: 0.85, opacity: 0 },
@@ -155,9 +148,9 @@ const Mainscreen3 = () => {
           ease: "back.out(1.7)",
         },
         "-=1.1"
-      )
+      );
 
-      // 🌫 Exit Animation — fade + slight upward drift + zoom-in
+    // 🌫 Exit Animation — fade + slight upward drift + zoom-in
     //   .to(
     //     [video, text],
     //     {
@@ -182,7 +175,6 @@ const Mainscreen3 = () => {
       ref={sectionRef}
       className="w-full bg-black text-white flex flex-col-reverse md:flex-row items-center justify-between h-screen overflow-hidden"
     >
-      {/* LEFT CONTENT (on desktop) / BOTTOM (on mobile) */}
       <div
         ref={textRef}
         className="flex flex-col items-center md:items-start justify-center 
@@ -202,7 +194,6 @@ const Mainscreen3 = () => {
         </button>
       </div>
 
-      {/* RIGHT VIDEO (on desktop) / TOP (on mobile) */}
       <div
         ref={videoRef}
         className="w-full md:w-1/2 relative flex justify-center items-center"
@@ -221,9 +212,3 @@ const Mainscreen3 = () => {
 };
 
 export default Mainscreen3;
-
-
-
-
-
-

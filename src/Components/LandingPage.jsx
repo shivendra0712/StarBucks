@@ -17,27 +17,23 @@ const LandingPage = () => {
     const content = contentRef.current;
     const overlay = overlayRef.current;
 
-    // kill previous ScrollTriggers (hot reload safe)
     ScrollTrigger.getAll().forEach((st) => st.kill());
 
-    // 🎥 SCROLL-BASED ANIMATION
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=100%", // pin duration (1 viewport height)
-        scrub: 1.2, // buttery smooth scrub
+        end: "+=100%",
+        scrub: 1.2,
       },
     });
 
-    // 🟢 Video fade + zoom
     tl.fromTo(
       video,
       { opacity: 0.9, scale: 1.1 },
       { opacity: 1, scale: 1, duration: 1.5, ease: "power2.out" }
     );
 
-    // 🌫️ Overlay gradient soft transition
     tl.fromTo(
       overlay,
       { opacity: 0.8 },
@@ -45,7 +41,6 @@ const LandingPage = () => {
       "<"
     );
 
-    // ✨ Text reveal synced to scroll — starts earlier
     tl.fromTo(
       content,
       { y: 50, opacity: 0 },
@@ -55,7 +50,7 @@ const LandingPage = () => {
         duration: 1.2,
         ease: "power3.out",
       },
-      "-=1.5" // 👈 reveal starts earlier, overlaps video fade more
+      "-=1.5"
     ).to(
       content,
       {
@@ -64,10 +59,9 @@ const LandingPage = () => {
         duration: 1,
         ease: "power2.inOut",
       },
-      ">" // same — fade out as scroll ends
+      ">"
     );
 
-    // cleanup
     return () => {
       ScrollTrigger.getAll().forEach((st) => st.kill());
       gsap.killTweensOf("*");
@@ -79,7 +73,6 @@ const LandingPage = () => {
       ref={sectionRef}
       className="relative w-full h-screen overflow-hidden flex items-center justify-center bg-black"
     >
-      {/* 🎬 Background Video */}
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
@@ -90,13 +83,11 @@ const LandingPage = () => {
         playsInline
       ></video>
 
-      {/* 🌫️ Overlay Gradient */}
       <div
         ref={overlayRef}
         className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/70"
       ></div>
 
-      {/* ✨ Content Layer */}
       <div
         ref={contentRef}
         className="relative z-10 text-center text-white px-6"

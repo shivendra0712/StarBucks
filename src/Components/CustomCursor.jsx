@@ -9,15 +9,13 @@ const CustomCursor = () => {
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    const speed = 0.2; // lower = smoother, higher = snappier
+    const speed = 0.2;
 
-    // Mouse move listener
     const handleMouseMove = (e) => {
       mouse.current.x = e.clientX;
       mouse.current.y = e.clientY;
     };
 
-    // Follow loop (lerp-style smooth motion)
     const followMouse = () => {
       pos.current.x += (mouse.current.x - pos.current.x) * speed;
       pos.current.y += (mouse.current.y - pos.current.y) * speed;
@@ -30,7 +28,6 @@ const CustomCursor = () => {
       requestAnimationFrame(followMouse);
     };
 
-    // Hover effect on interactive elements
     const hoverEls = document.querySelectorAll("a, button, .hover-target");
 
     hoverEls.forEach((el) => {
@@ -55,7 +52,6 @@ const CustomCursor = () => {
       });
     });
 
-    // Magnetic pull logic
     const animateMagnet = () => {
       if (hoverTarget.current) {
         const rect = hoverTarget.current.getBoundingClientRect();
