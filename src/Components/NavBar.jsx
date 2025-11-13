@@ -262,7 +262,8 @@ const NavBar = () => {
         {/* Mobile Menu */}
         {open && (
           <div className="mobile-menu md:hidden pb-6">
-            <ul className="flex flex-col gap-4">
+
+            <ul className="flex border-t-1 pt-4 flex-col gap-4">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <a
