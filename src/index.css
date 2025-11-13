@@ -5,3 +5,7 @@
 section {
   z-index: auto; /* reset stacking order */
 }
+
+* {
+  cursor: none !important;
+}

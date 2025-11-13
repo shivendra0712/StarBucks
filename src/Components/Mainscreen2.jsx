@@ -157,12 +157,12 @@ const Mainscreen2 = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full flex flex-col md:flex-row items-center justify-center min-h-screen bg-[#006241] overflow-hidden text-white"
+      className="w-full flex flex-col md:flex-row items-center justify-center min-h-screen bg-black overflow-hidden text-white"
     >
       {/* 🎥 Left Section - Video */}
       <div
   ref={videoWrapperRef}
- className="w-full md:w-1/2 h-[50vh] md:h-screen relative overflow-hidden "
+ className="w-full md:w-1/2 h-[50vh] md:h-screen bg-black relative overflow-hidden "
 >
   <video
     className="absolute inset-0 w-full h-full object-cover"
@@ -176,9 +176,10 @@ const Mainscreen2 = () => {
 </div>
 
       {/* 📝 Right Section - Text Content */}
-      <div
+      <div className="w-full md:w-1/2 h-screen flex justify-center items-center  bg-[#07402b]">
+        <div
         ref={textRef}
-        className="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-6 sm:px-8 md:px-12 py-12 sm:py-16 md:py-20 bg-[#07402b]"
+        className="w-full h-[80%] flex flex-col items-center justify-center text-center px-6 sm:px-8 md:px-12 py-12 sm:py-16 md:py-20 bg-[#07402b]"
       >
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-5 md:mb-6 leading-tight tracking-tight">
           Thank you, veterans
@@ -194,6 +195,7 @@ const Mainscreen2 = () => {
         <button className="border border-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-full text-sm sm:text-base md:text-lg font-semibold hover:bg-white hover:text-[#006241] transition-all duration-500 ease-in-out shadow-md hover:shadow-lg">
           Find a store
         </button>
+      </div>
       </div>
     </section>
   );
