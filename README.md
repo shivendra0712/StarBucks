@@ -1,16 +1,20 @@
-# React + Vite
+# Starbucks Clone – React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a pixel-perfect recreation of the Starbucks website using **React** and **Vite**.  
+It showcases responsive design, modern UI components, and fast development using Vite.  
 
-Currently, two official plugins are available:
+Currently, key technologies and features include:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React for UI development
+- Vite as build tool and dev server
+- For Animations - GSAP Animations, Framer Motions
+- Tailwind CSS for utility-first styling *(or your CSS framework)*
+- Component-based architecture with modular folders
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Fully responsive Starbucks homepage & navigation
+- Interactive menu, cards, and real-world layouts
+- Optimized images and assets.
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
